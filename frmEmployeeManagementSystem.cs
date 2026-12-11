@@ -243,21 +243,22 @@ namespace Employee_Management_System
 
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                if (frm.NewEmail == Email || frm.NewPhone == Phone) 
+                if (frm.NewEmail != Email)
                 {
-                    return;
+                    if (IsEmailDuplicated(frm.NewEmail))
+                    {
+                        MessageBox.Show("Email is duplicated.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
                 }
 
-                if (IsEmailDuplicated(frm.NewEmail))
+                if (frm.NewPhone != Phone)
                 {
-                    MessageBox.Show("Email is duplicated.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                if (IsPhoneDuplicated(frm.NewPhone))
-                {
-                    MessageBox.Show("Phone is duplicated.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
+                    if (IsPhoneDuplicated(frm.NewPhone))
+                    {
+                        MessageBox.Show("Phone is duplicated.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
                 }
 
                 item.SubItems[1].Text = frm.NewFirstName;
@@ -277,6 +278,12 @@ namespace Employee_Management_System
 
         private void btnClear_Click(object sender, EventArgs e)
         {
+            if (lvEmployees.Items.Count == 0) 
+            {
+                MessageBox.Show("The list is empty.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             lvEmployees.Items.Clear();
 
             lblTotalEmployees.Text = "Total Employees: " + lvEmployees.Items.Count;

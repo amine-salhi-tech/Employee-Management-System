@@ -88,6 +88,7 @@ namespace Employee_Management_System
             NewPosition = cmbPosition.Text;
             NewHireDate = dtpHireDate.Text;
             NewEmail = txtEmail.Text;
+            NewPhone = txtPhone.Text;
 
             this.DialogResult = DialogResult.OK;
             this.Close();
